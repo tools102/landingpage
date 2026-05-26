@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DIY Customer Success — Coming Soon</title>
+<meta name="description" content="Enterprise-grade customer success frameworks reshaped for founders and small teams. Join the waitlist." />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy:    #050D24;
+    --primary: #1B3A8C;
+    --mid:     #2152C2;
+    --action:  #2D6FE3;
+    --accent:  #6BA4E8;
+    --light:   #B8D2F0;
+    --cream:   #F4EEE0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html { height: 100%; }
+  body {
+    font-family: 'Inter Tight', system-ui, sans-serif;
+    background: var(--navy);
+    color: #fff;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  /* ── Background ── */
+  .bg {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 1000px 700px at 50% 38%, rgba(45,111,227,0.25), transparent 68%),
+      radial-gradient(ellipse 700px 500px at 5%  90%, rgba(27,58,140,0.20),  transparent 65%),
+      radial-gradient(ellipse 600px 400px at 95% 5%,  rgba(45,111,227,0.13),  transparent 65%),
+      var(--navy);
+    animation: breathe 14s ease-in-out infinite alternate;
+  }
+  @keyframes breathe {
+    0%   { filter: brightness(1)    hue-rotate(0deg); }
+    100% { filter: brightness(1.06) hue-rotate(6deg); }
+  }
+
+  /* Subtle dot grid */
+  .grid-layer {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(107,164,232,0.15) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* Grain */
+  .grain {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.055;
+    mix-blend-mode: overlay;
+  }
+
+  /* Corner marks */
+  .corner { position: fixed; z-index: 3; pointer-events: none; opacity: 0.14; }
+  .corner-tl { top: 24px;  left: 24px; }
+  .corner-tr { top: 24px;  right: 24px; transform: scaleX(-1); }
+  .corner-bl { bottom: 24px; left: 24px;  transform: scaleY(-1); }
+  .corner-br { bottom: 24px; right: 24px; transform: scale(-1); }
+
+  /* Main layout */
+  .page {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem 5rem;
+    text-align: center;
+  }
+
+  /* Icon */
+  .icon-wrap { position: relative; display: inline-flex; margin-bottom: 2rem; }
+  .icon-glow {
+    position: absolute;
+    inset: -28px;
+    background: radial-gradient(circle, rgba(45,111,227,0.55), transparent 68%);
+    border-radius: 50%;
+    animation: glow 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.65; transform: scale(1); }
+    50%       { opacity: 1;    transform: scale(1.15); }
+  }
+  .icon-box {
+    width: 88px; height: 88px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, var(--primary) 0%, var(--mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow:
+      0 0 0 1px rgba(107,164,232,0.28),
+      0 24px 72px -12px rgba(45,111,227,0.70),
+      0 4px  12px -2px  rgba(10,26,62,0.50);
+  }
+
+  /* Eyebrow */
+  .eyebrow {
+    font-size: 10.5px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.24em;
+    color: var(--accent);
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 1.4rem;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--action);
+    box-shadow: 0 0 0 0 rgba(45,111,227,0.6);
+    animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite;
+  }
+  @keyframes ping {
+    0%   { box-shadow: 0 0 0 0   rgba(45,111,227,0.6); }
+    100% { box-shadow: 0 0 0 12px rgba(45,111,227,0);   }
+  }
+
+  /* Headline */
+  .headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(50px, 7.5vw, 108px);
+    letter-spacing: -0.04em;
+    line-height: 0.93;
+    font-variation-settings: 'opsz' 144, 'SOFT' 20;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .headline em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* Divider mark */
+  .mark {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mid);
+    margin: 0 0.2em;
+    vertical-align: middle;
+    opacity: 0.55;
+  }
+
+  /* Description */
+  .desc {
+    font-size: clamp(15px, 1.8vw, 18px);
+    line-height: 1.68;
+    color: rgba(184,210,240,0.72);
+    max-width: 500px;
+    margin: 0 auto 2rem;
+  }
+
+  /* Pills */
+  .pills {
+    display: flex; flex-wrap: wrap;
+    gap: 8px; justify-content: center;
+    margin-bottom: 2.25rem;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid rgba(107,164,232,0.16);
+    background: rgba(45,111,227,0.07);
+    font-size: 12px;
+    color: rgba(184,210,240,0.65);
+  }
+  .pill-check { opacity: 0.6; }
+
+  /* Form */
+  .form-row {
+    display: flex; gap: 8px;
+    max-width: 430px; width: 100%;
+    margin: 0 auto;
+  }
+  .form-input {
+    flex: 1; min-width: 0;
+    padding: 14px 20px;
+    border-radius: 100px;
+    border: 1px solid rgba(107,164,232,0.20);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    outline: none;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .form-input::placeholder { color: rgba(184,210,240,0.35); }
+  .form-input:focus {
+    border-color: rgba(107,164,232,0.45);
+    background: rgba(255,255,255,0.09);
+  }
+  .form-btn {
+    flex-shrink: 0;
+    padding: 14px 26px;
+    border-radius: 100px;
+    background: var(--action);
+    color: #fff;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 14px; font-weight: 500;
+    border: none; cursor: pointer;
+    white-space: nowrap;
+    box-shadow: 0 8px 32px -6px rgba(45,111,227,0.60);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), background .2s ease, box-shadow .3s ease;
+  }
+  .form-btn:hover {
+    background: var(--mid);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px -8px rgba(45,111,227,0.70);
+  }
+  .form-btn:active { transform: translateY(0) scale(0.97); }
+  .form-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Counter */
+  .counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: rgba(107,164,232,0.50);
+    margin-top: 1.1rem;
+    letter-spacing: 0.01em;
+  }
+  .counter strong { color: rgba(107,164,232,0.75); font-weight: 500; }
+
+  /* Success state */
+  .success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 430px; width: 100%;
+    margin: 0 auto;
+    padding: 20px 28px;
+    border-radius: 18px;
+    background: rgba(45,111,227,0.10);
+    border: 1px solid rgba(107,164,232,0.22);
+    animation: fadeUp .5s cubic-bezier(.22,1,.36,1) both;
+  }
+  .success-check {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--action);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px -4px rgba(45,111,227,0.55);
+  }
+  .success-title { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .success-sub   { font-size: 12.5px; color: rgba(107,164,232,0.60); }
+
+  /* Footer */
+  .page-footer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+    pointer-events: none;
+  }
+  .tagline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+    font-variation-settings: 'opsz' 9;
+    color: rgba(107,164,232,0.28);
+    letter-spacing: 0.01em;
+  }
+
+  /* Fade-up entrance */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .a1 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay:  20ms; }
+  .a2 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay:  90ms; }
+  .a3 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay: 160ms; }
+  .a4 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay: 230ms; }
+  .a5 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay: 300ms; }
+  .a6 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay: 370ms; }
+  .a7 { animation: fadeUp .9s cubic-bezier(.22,1,.36,1) both; animation-delay: 440ms; }
+
+  /* Mobile form stacks */
+  @media (max-width: 480px) {
+    .form-row { flex-direction: column; }
+    .form-btn { width: 100%; }
+  }
+
+  /* Very short viewport — allow scroll */
+  @media (max-height: 660px) {
+    body { overflow-y: auto; }
+    .page { padding: 5rem 1.5rem 4rem; }
+    .page-footer { position: static; padding: 0 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background layers -->
+<div class="bg"></div>
+<div class="grid-layer"></div>
+<div class="grain"></div>
+
+<!-- Corner marks -->
+<svg class="corner corner-tl" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M1 40 L1 1 L40 1" stroke="#6BA4E8" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>
+<svg class="corner corner-tr" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M1 40 L1 1 L40 1" stroke="#6BA4E8" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>
+<svg class="corner corner-bl" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M1 40 L1 1 L40 1" stroke="#6BA4E8" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>
+<svg class="corner corner-br" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <path d="M1 40 L1 1 L40 1" stroke="#6BA4E8" stroke-width="1" fill="none" stroke-linecap="round"/>
+</svg>
+
+<!-- Main content -->
+<main class="page">
+
+  <!-- Icon mark -->
+  <div class="icon-wrap a1" aria-hidden="true">
+    <div class="icon-glow"></div>
+    <div class="icon-box">
+      <svg width="48" height="48" viewBox="0 0 120 120" fill="none" aria-label="DIY Customer Success">
+        <circle cx="30" cy="30" r="11" fill="rgba(255,255,255,0.95)"/>
+        <rect x="14" y="68" width="14" height="36" rx="2" fill="rgba(255,255,255,0.95)" opacity="0.42"/>
+        <rect x="32" y="56" width="14" height="48" rx="2" fill="rgba(255,255,255,0.95)" opacity="0.70"/>
+        <rect x="50" y="44" width="14" height="60" rx="2" fill="rgba(255,255,255,0.95)"/>
+        <circle cx="50" cy="36" r="2.4" fill="rgba(255,255,255,0.95)"/>
+        <circle cx="64" cy="25" r="2.4" fill="rgba(255,255,255,0.95)"/>
+        <circle cx="78" cy="14" r="2.4" fill="rgba(255,255,255,0.95)"/>
+        <circle cx="98" cy="6"  r="1.7" fill="rgba(255,255,255,0.95)" opacity="0.55"/>
+        <circle cx="106" cy="20" r="1.7" fill="rgba(255,255,255,0.95)" opacity="0.55"/>
+        <path d="M 84 6 L 100 6 L 100 22" stroke="rgba(255,255,255,0.95)" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Eyebrow -->
+  <p class="eyebrow a2" role="doc-subtitle">
+    <span class="live-dot" aria-hidden="true"></span>
+    Coming Soon
+  </p>
+
+  <!-- Headline -->
+  <h1 class="headline a3">
+    Enterprise CS.<br/>
+    <em>Built for one.</em>
+  </h1>
+
+  <!-- Description -->
+  <p class="desc a4">
+    The frameworks, templates, and playbooks Fortune-500 CS teams rely on — right-sized for founders, solo operators, and small teams. No retainers. No consultants. Just results.
+  </p>
+
+  <!-- Benefit pills -->
+  <div class="pills a5" aria-label="What's coming">
+    <div class="pill">
+      <svg class="pill-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      CS playbooks &amp; frameworks
+    </div>
+    <div class="pill">
+      <svg class="pill-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      Ready-to-use templates
+    </div>
+    <div class="pill">
+      <svg class="pill-check" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+      No consultants required
+    </div>
+  </div>
+
+  <!-- Email capture -->
+  <div id="form-area" class="a6" style="width:100%; max-width:430px; margin:0 auto;">
+    <form class="form-row" id="waitlist-form" onsubmit="handleSubmit(event)" novalidate>
+      <label for="email-input" class="sr-only">Email address</label>
+      <input
+        class="form-input"
+        type="email"
+        id="email-input"
+        name="email"
+        placeholder="you@company.com"
+        required
+        autocomplete="email"
+        aria-label="Your email address"
+      />
+      <!-- Replace action with your form endpoint (Mailchimp, ConvertKit, etc.) -->
+      <button class="form-btn" type="submit">Get early access</button>
+    </form>
+    <p class="counter a7"><strong>247 founders</strong> already on the waitlist</p>
+  </div>
+
+  <!-- Success message (shown after submit) -->
+  <div class="success" id="success-msg" role="status" aria-live="polite">
+    <div class="success-check" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="success-title">You're on the list.</p>
+    <p class="success-sub">We'll reach out the moment we launch.</p>
+  </div>
+
+</main>
+
+<!-- Footer tagline -->
+<footer class="page-footer" aria-label="Tagline">
+  <p class="tagline">diycustomersuccess.com &nbsp;·&nbsp; Your success, built by you.</p>
+</footer>
+
+<!-- Screen-reader only utility -->
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email-input').value.trim();
+    if (!email) return;
+
+    // ── Wire up your email service here ──────────────────────────────
+    // Option A: Mailchimp embedded form — replace action URL
+    // Option B: ConvertKit — POST to your form endpoint
+    // Option C: Simple fetch:
+    //   fetch('https://your-endpoint.com/subscribe', {
+    //     method: 'POST',
+    //     headers: { 'Content-Type': 'application/json' },
+    //     body: JSON.stringify({ email })
+    //   });
+    // ─────────────────────────────────────────────────────────────────
+
+    document.getElementById('form-area').style.display = 'none';
+    const s = document.getElementById('success-msg');
+    s.style.display = 'flex';
+  }
+</script>
+
+</body>
+</html>
